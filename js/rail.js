@@ -11,7 +11,11 @@
     const mob = innerWidth < 720, k = innerHeight / 1000;
     AW = Math.max(innerWidth / k, 320); CX = AW / 2;
     const edge = Math.round(Math.max(24, AW * 0.035));
-    SLOT = Math.max(38, Math.min(mob ? 70 : 165, (AW - 2 * edge - 170) / (N - 1)));
+    const land = mob && innerWidth > innerHeight;
+    /* garment scale + turn angle are CSS variables: smaller on phones so neighbours stay distinguishable */
+    const gs = mob ? (land ? .74 : .56) : Math.min(1, Math.max(.8, AW / 1500 + .25));
+    art.style.setProperty('--gs', gs.toFixed(3)); art.style.setProperty('--ry', mob ? '-58deg' : '-52deg');
+    SLOT = Math.max(mob ? 44 : 38, Math.min(mob ? 96 : 165, (AW - 2 * edge - 289 * gs * .55) / (N - 1)));
     OPEN = mob ? 74 : Math.max(70, Math.min(100, AW * 0.06));
     art.style.width = AW + 'px'; $('rack').style.width = AW + 'px';
     art.style.transform = `scale(${k})`; art.style.left = (innerWidth - AW * k) / 2 + 'px'; art.style.top = (innerHeight - 1000 * k) / 2 + 'px';
@@ -27,7 +31,14 @@
 
   G = P.map((p, k) => {
     const d = document.createElement('div'); d.className = 'g'; d.setAttribute('role', 'button'); d.setAttribute('aria-label', p.name);
-    d.innerHTML = `<div class="sw3">${HANGER}<img class="cl" src="${p.img}" alt="${p.name}"></div>`;
+    d.innerHTML = `<div class="sw3"><div class="wind">${HANGER}<img class="cl" src="${p.img}" alt="${p.name}"></div></div>`;
+    /* per-garment variation: resting angle, turn toward viewer, wind timing (all CSS-driven, no JS loop) */
+    const r = n => { const x = Math.sin((k + 1) * 12.9898 * n) * 43758.5453; return x - Math.floor(x); };
+    d.style.setProperty('--tilt', ((r(1) - .5) * 2.4).toFixed(2) + 'deg');
+    d.style.setProperty('--yaw', ((r(2) - .5) * 8).toFixed(1) + 'deg');
+    d.style.setProperty('--wdur', (6.5 + r(3) * 3.5).toFixed(2) + 's');
+    d.style.setProperty('--wdelay', (-r(4) * 9).toFixed(2) + 's');
+    d.style.setProperty('--wamp', (.55 + r(5) * .5).toFixed(2) + 'deg');
     $('rack').appendChild(d);
     d.addEventListener('pointerenter', e => { if (open < 0 && e.pointerType === 'mouse') { hov = k; layout(); } });
     d.addEventListener('click', () => { if (open < 0) { if (hov !== k && matchMedia('(hover:none)').matches) { hov = k; layout(); } else openG(k); } });
