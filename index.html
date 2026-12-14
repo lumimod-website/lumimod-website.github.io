@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIMOD | فروشگاه پوشاک مردانه</title>
+<meta name="description" content="لومیمُد؛ فروشگاه پوشاک مردانه با طراحی مینیمال و لوکس">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+</defs></svg>
+
+<!-- Welcome rail: first screen of the store -->
+<section id="welcome" aria-label="خوش‌آمدگویی">
+  <div id="art">
+    <button id="skip" class="dim dimmer">رد کردن</button>
+    <div id="wlogo" class="dim">LUMIMOD</div>
+    <div id="wtag" class="dim">لباس‌ها را روی رگال ببینید؛ روی هر کدام بروید یا بزنید</div>
+    <div id="rail" class="dim"></div>
+    <div id="rack"></div>
+    <div id="cap" class="dimmer"><b></b><span></span></div>
+    <div id="hint" class="dim dimmer"></div>
+    <button id="enterStore" class="dimmer">ورود به فروشگاه</button>
+    <div id="wband" class="dimmer"><div></div></div>
+    <div id="det">
+      <div class="hit"></div>
+      <img id="big2" alt=""><img id="big" alt="">
+      <button class="arr" id="prev" aria-label="قبلی"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button class="arr" id="next" aria-label="بعدی"><svg class="ic"><use href="#i-right"/></svg></button>
+      <div id="info"><div class="num"></div><div class="nm"></div><div class="pr"></div>
+        <div class="row"><button class="btn" id="wView">مشاهده در فروشگاه</button><button class="btn ghost" id="wAdd">افزودن به سبد</button></div></div>
+      <button id="wclose">بستن</button>
+    </div>
+  </div>
+</section>
+
+<header class="header">
+  <div class="container row">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <a href="#home" class="logo">LUMIMOD</a>
+    <nav class="nav" id="nav"></nav>
+    <label class="search" id="searchBox"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="جست‌وجوی محصولات…" aria-label="جست‌وجو"></label>
+    <button class="icon-btn menu-btn" id="searchBtn" aria-label="جست‌وجو"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="icon-btn" id="cartBtn" aria-label="سبد خرید"><svg class="ic"><use href="#i-bag"/></svg><span class="badge" id="count">۰</span></button>
+  </div>
+</header>
+
+<main>
+  <div id="viewHome">
+    <section class="container hero" id="home">
+      <div>
+        <h1>LUMIMOD</h1>
+        <p>همه‌ی پوشاک مردانه در یک مکان؛ خطوط ساده، رنگ‌های آرام و دوخت باکیفیت برای ظاهری شیک و مینیمال.</p>
+        <div class="actions"><a class="btn" href="#products">مشاهده محصولات</a><button class="btn ghost" id="replay">نمایش رگال</button></div>
+      </div>
+      <div class="hero-art"><img id="heroImg" alt="هودی"></div>
+    </section>
+    <div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+    <section class="section container" id="new">
+      <h2>محصولات جدید</h2><p class="sub">تازه‌ترین هودی‌های لومیمُد</p>
+      <div class="grid" id="newGrid"></div>
+    </section>
+
+    <section class="section container" id="categories">
+      <h2>دسته‌بندی پوشاک</h2><p class="sub">دسته‌ی موردنظر را انتخاب کنید؛ هودی‌ها هم‌اکنون موجودند</p>
+      <div class="cat-tiles" id="tiles"></div>
+    </section>
+
+    <section class="section container" id="products">
+      <h2>محصولات</h2><p class="sub" id="resultInfo"></p>
+      <div class="cats" id="chips"></div><div class="cats" id="subchips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+
+  <section class="container pdp" id="viewProduct" hidden></section>
+</main>
+
+<footer class="footer" id="about">
+  <div class="container">
+    <div class="fgrid">
+      <div><div class="logo">LUMIMOD</div><p style="margin-top:10px;font-size:14px">فروشگاه پوشاک مردانه با تمرکز بر سادگی، کیفیت و ظاهر شیک.</p></div>
+      <div><h4>فروشگاه</h4><ul><li><a href="#products">همه محصولات</a></li><li><a href="#new">محصولات جدید</a></li><li><a href="#categories">دسته‌بندی‌ها</a></li></ul></div>
+      <div><h4>راهنما</h4><ul><li>راهنمای سایز</li><li>ارسال و بازگشت</li><li>سوالات متداول</li></ul></div>
+      <div><h4>تماس</h4><ul><li>lumimod_e@</li><li>۰۲۱-۰۰۰۰۰۰۰۰</li><li>تهران</li></ul></div>
+    </div>
+    <div class="copy">© LUMIMOD — نمونه‌ی نمایشی (فقط فرانت‌اند)</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سبد خرید">
+  <header><span>سبد خرید</span><button id="closeCart" aria-label="بستن"><svg class="ic"><use href="#i-close"/></svg></button></header>
+  <div class="items" id="items"></div>
+  <footer><div class="total"><span>جمع کل</span><span id="total">۰</span></div><button class="btn" style="width:100%" id="checkout">ادامه خرید (نمایشی)</button></footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/rail.js"></script>
+</body>
+</html>
